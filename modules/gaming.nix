@@ -13,4 +13,14 @@
     mangohud
     faugus-launcher
   ];
+
+  programs.nix-ld = {
+   enable = true;
+   libraries = with pkgs; [
+     SDL2
+     libGL
+     zlib
+     stdenv.cc.cc.lib
+    ];
+  };
 }
