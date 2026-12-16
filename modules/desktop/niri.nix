@@ -5,7 +5,8 @@
 
   programs.dank-material-shell = {
     enable = true;
-    systemd.enable = true;   
+    systemd.enable = true;
+    enableDynamicTheming = true;   
   };
 
   services.greetd = {
@@ -13,20 +14,26 @@
     settings.default_session.command =
       "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
   };
-
+ 
   environment.systemPackages = with pkgs; [
     xwayland-satellite   
-    alacritty            
-    fuzzel
-    kdePackages.dolphin
-    kdePackages.qtsvg
-    kdePackages.kio-extras
+    nautilus
+    ghostty
+    adw-gtk3
+    (papirus-icon-theme.override { color = "violet"; })            
   ];
 
   services.gvfs.enable = true;
   services.udisks2.enable = true;
+
+  xdg.mime.defaultApplications."inode/directory" = "org.gnome.Nautilus.desktop";
+
+  programs.dconf.enable = true;
   
-  xdg.mime.defaultApplications."inode/directory" = "org.kde.dolphin.desktop";
+  programs.nautilus-open-any-terminal = {
+    enable = true;
+    terminal = "ghostty";
+  };
 }
 
 
