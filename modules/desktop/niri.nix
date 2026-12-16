@@ -17,7 +17,11 @@
  
   environment.systemPackages = with pkgs; [
     xwayland-satellite   
-    nautilus
+    kdePackages.dolphin
+    kdePackages.kio
+    kdePackages.kio-fuse
+    kdePackages.kio-extras
+    kdePackages.dolphin-plugins
     ghostty
     adw-gtk3
     (papirus-icon-theme.override { color = "violet"; })            
