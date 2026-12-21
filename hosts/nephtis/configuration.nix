@@ -8,14 +8,19 @@
     ../../modules/common.nix
     ../../modules/apps.nix
     ../../modules/gaming.nix
+    ../../modules/speedify.nix
     ../../modules/desktop/niri.nix
+    ../../modules/desktop/greeter.nix
+    ../../modules/desktop/umbriel.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "nephtis";
+  networking.hostName = "nephtis";  
   
+  hardware.enableRedistributableFirmware = true;
+
   services.xserver.xkb = {
     layout = "us";
     variant = "euro";
