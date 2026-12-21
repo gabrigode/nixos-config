@@ -12,6 +12,7 @@
     ../../modules/desktop/niri.nix
     ../../modules/desktop/greeter.nix
     ../../modules/desktop/umbriel.nix
+    ../../modules/shell/zsh.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
