@@ -1,7 +1,8 @@
 {
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+    xlibre-overlay.url = "git+https://codeberg.org/takagemacoed/xlibre-overlay?ref=dev";
 
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable";
@@ -9,21 +10,22 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, nixpkgs-unstable, ... }:
+  outputs = inputs@{ nixpkgs, ... }:
     let
       system = "x86_64-linux";
-      pkgs-unstable = import nixpkgs-unstable {
+
+      mkHost = hostPath: nixpkgs.lib.nixosSystem {
         inherit system;
-        config.allowUnfree = true;
-      };
-    in {
-      nixosConfigurations.nephtis = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = { inherit inputs pkgs-unstable; };
+        specialArgs = { inherit inputs; };
         modules = [
-          ./hosts/nephtis/configuration.nix
+          hostPath
           inputs.dms.nixosModules.dank-material-shell
         ];
+      };
+    in {
+      nixosConfigurations = {
+        nephtis = mkHost ./hosts/nephtis/configuration.nix;
+        t14     = mkHost ./hosts/t14/configuration.nix;
       };
     };
 }

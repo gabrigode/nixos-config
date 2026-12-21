@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable, ... }:
+{ pkgs, ... }:
 {
   services.flatpak.enable = true;
   
@@ -15,7 +15,6 @@
     p7zip
     unrar
     file-roller
-  ] ++ [
-    pkgs-unstable.discord-canary
+    discord-canary
   ];
 }
