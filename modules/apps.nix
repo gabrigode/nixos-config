@@ -4,6 +4,11 @@
   
   programs.obs-studio.enable = true;
 
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+
   environment.systemPackages = with pkgs; [
     google-chrome
     claude-code
@@ -15,6 +20,7 @@
     p7zip
     unrar
     file-roller
+    qbittorrent
     discord-canary
   ];
 }
