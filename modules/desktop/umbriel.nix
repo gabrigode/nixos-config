@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }:
+{ inputs, pkgs, lib, ... }:
 {
   imports = [
     inputs.umbriel.nixosModules.default
@@ -14,11 +14,10 @@
     desktop.enable = false;
   };
 
-  # The iNiR NixOS module only hooks its shell to niri.service; start it in Umbriel sessions too.
   systemd.user.services.inir = {
-    wantedBy = [ "umbriel.service" ];
-    partOf = [ "umbriel.service" ];
-    after = [ "umbriel.service" ];
+    wantedBy = lib.mkForce [ "umbriel.service" ];
+    partOf = lib.mkForce [ "umbriel.service" ];
+    after = lib.mkForce [ "umbriel.service" ];
   };
   
   #To enable Noctalia 
