@@ -5,16 +5,10 @@
 
   programs.dank-material-shell = {
     enable = true;
-    systemd.enable = true;
+    systemd.enable = false;
     enableDynamicTheming = true;   
   };
 
-  services.greetd = {
-    enable = true;
-    settings.default_session.command =
-      "${pkgs.tuigreet}/bin/tuigreet --time --remember --cmd niri-session";
-  };
- 
   environment.systemPackages = with pkgs; [
     xwayland-satellite   
     kdePackages.dolphin
