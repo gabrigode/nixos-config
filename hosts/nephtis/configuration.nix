@@ -8,10 +8,10 @@
     ../../modules/common.nix
     ../../modules/apps.nix
     ../../modules/gaming.nix
-    ../../modules/speedify.nix
-    ../../modules/desktop/niri.nix
+    ../../modules/nix-ld32.nix
     ../../modules/desktop/greeter.nix
-    ../../modules/desktop/umbriel.nix
+    ../../modules/desktop/mango.nix
+    ../../modules/desktop/cinnamon.nix
     ../../modules/shell/zsh.nix
   ];
 
