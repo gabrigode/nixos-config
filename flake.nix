@@ -4,16 +4,13 @@
 
     xlibre-overlay.url = "git+https://codeberg.org/takagemacoed/xlibre-overlay?ref=dev";
     
-    umbriel.url = "github:noctalia-dev/umbriel";
-    noctalia.url = "github:noctalia-dev/noctalia";
-
     dms = {
       url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    inir = {
-      url = "github:snowarch/inir";
+    
+    home-manager = {
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -28,6 +25,7 @@
         modules = [
           hostPath
           inputs.dms.nixosModules.dank-material-shell
+          ./modules/home-manager.nix
         ];
       };
     in {
