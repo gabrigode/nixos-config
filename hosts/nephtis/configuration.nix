@@ -8,7 +8,6 @@
     ../../modules/common.nix
     ../../modules/apps.nix
     ../../modules/gaming.nix
-    ../../modules/nix-ld32.nix
     ../../modules/desktop/greeter.nix
     ../../modules/desktop/mango.nix
     ../../modules/desktop/cinnamon.nix

@@ -12,6 +12,7 @@
   environment.systemPackages = with pkgs; [
     mangohud
     faugus-launcher
+    pcsx2
   ];
 
   programs.nix-ld = {
