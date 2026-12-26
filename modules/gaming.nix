@@ -13,6 +13,7 @@
     mangohud
     faugus-launcher
     pcsx2
+    flycast
   ];
 
   programs.nix-ld = {
@@ -22,6 +23,10 @@
      libGL
      zlib
      stdenv.cc.cc.lib
+     wayland
+     libxkbcommon
+     alsa-lib
+     vulkan-loader
     ];
   };
 }

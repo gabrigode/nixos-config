@@ -6,6 +6,11 @@
     enableDynamicTheming = true;
   };
 
+  services.displayManager.dux-greeter = {
+    enable = true;
+    compositor.name = "mangowc";
+  };
+
   environment.systemPackages = with pkgs; [
     ghostty
     nautilus

@@ -8,9 +8,6 @@
     ../../modules/common.nix
     ../../modules/apps.nix
     ../../modules/gaming.nix
-    ../../modules/desktop/greeter.nix
-    ../../modules/desktop/mango.nix
-    ../../modules/desktop/cinnamon.nix
     ../../modules/shell/zsh.nix
   ];
 

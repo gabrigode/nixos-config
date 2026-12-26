@@ -19,7 +19,8 @@
 
     shellAliases = {
       ll = "ls -lah";
-      rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config#$(hostname)";
+      # mantém a specialisation atual (gnome/cinnamon/...) ao rebuildar
+      rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config#$(hostname) $([ -f /etc/specialisation ] && echo --specialisation $(cat /etc/specialisation))";
     };
 
     interactiveShellInit = ''

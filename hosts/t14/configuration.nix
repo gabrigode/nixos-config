@@ -6,7 +6,6 @@
     ../../modules/common.nix
     ../../modules/apps.nix
     ../../modules/gaming.nix
-    ../../modules/desktop/cinnamon.nix
     ../../modules/shell/zsh.nix
   ];
 
