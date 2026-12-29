@@ -4,7 +4,6 @@
     ./hardware-configuration.nix
     ./gpu.nix
     ./disks.nix
-    ./samba.nix
     ../../modules/apps.nix
     ../../modules/gaming.nix
     ../../modules/shell
