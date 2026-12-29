@@ -32,5 +32,5 @@
 
   users.users.gab.shell = pkgs.zsh;
 
-  environment.systemPackages = with pkgs; [ fzf ];
+  environment.systemPackages = with pkgs; [ fzf lazygit ];
 }
