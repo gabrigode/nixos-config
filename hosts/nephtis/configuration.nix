@@ -33,8 +33,6 @@
 
   networking.hostName = "nephtis";
 
-  hardware.enableRedistributableFirmware = true;
-
   services.xserver.xkb = {
     layout = "us";
     variant = "intl";
