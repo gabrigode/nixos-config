@@ -107,6 +107,23 @@
         "type": "github"
       }
     },
+    "horizon-dotfiles": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794423192,
+        "narHash": "sha256-O6KLstOkmlKiPhX8WFjzGL5RoWNB+LV71sTsiLZZSEw=",
+        "owner": "drahenprofi",
+        "repo": "dotfiles",
+        "rev": "5530ed17ebebba91d7b3b4e2bbfec54839ebd03f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drahenprofi",
+        "repo": "dotfiles",
+        "rev": "5530ed17ebebba91d7b3b4e2bbfec54839ebd03f",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797460341,
@@ -158,8 +175,31 @@
       "inputs": {
         "dms": "dms",
         "home-manager": "home-manager",
+        "horizon-dotfiles": "horizon-dotfiles",
         "nixpkgs": "nixpkgs",
+        "skwd-wall": "skwd-wall",
         "xlibre-overlay": "xlibre-overlay"
+      }
+    },
+    "skwd-wall": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792102657,
+        "narHash": "sha256-iXWuCKOidcaAEg6sbnJRGrNfEPjNkcDYmoiW+YJZ74g=",
+        "owner": "liixini",
+        "repo": "skwd-wall",
+        "rev": "3f80b1922aa6674065970dc6b78fc948960e84d5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "liixini",
+        "ref": "nix",
+        "repo": "skwd-wall",
+        "type": "github"
       }
     },
     "systems": {

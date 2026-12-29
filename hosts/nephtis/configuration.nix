@@ -5,12 +5,14 @@
     ./gpu.nix
     ./disks.nix
     ./samba.nix
-    ../../modules/common.nix
     ../../modules/apps.nix
     ../../modules/gaming.nix
-    ../../modules/shell/zsh.nix
+    ../../modules/shell
+    ../../services
+    ../../modules/gaming
+    ../../modules/settings
   ];
-  
+
   boot.loader = {
     systemd-boot.enable = false;
     efi = {
@@ -30,13 +32,13 @@
     };
   };
 
-  networking.hostName = "nephtis";  
-  
+  networking.hostName = "nephtis";
+
   hardware.enableRedistributableFirmware = true;
 
   services.xserver.xkb = {
     layout = "us";
-    variant = "euro";
+    variant = "intl";
   };
 
   console.useXkbConfig = true;

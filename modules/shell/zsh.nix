@@ -6,7 +6,7 @@
     enableCompletion = true;
     autosuggestions.enable = true;
     syntaxHighlighting.enable = true;
-    
+
     shellInit = ''
       zsh-newuser-install() { :; }
     '';
@@ -19,7 +19,6 @@
 
     shellAliases = {
       ll = "ls -lah";
-      # mantém a specialisation atual (gnome/cinnamon/...) ao rebuildar
       rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config#$(hostname) $([ -f /etc/specialisation ] && echo --specialisation $(cat /etc/specialisation))";
     };
 
