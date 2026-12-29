@@ -1,6 +1,6 @@
 {
   imports = [
     ./steam.nix
-    ./nexus-launcher.nix
+    ./tools.nix
   ];
 }

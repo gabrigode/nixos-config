@@ -1,5 +1,4 @@
 { pkgs, ... }:
-
 {
   programs.zsh = {
     enable = true;
@@ -17,14 +16,19 @@
       theme = "";
     };
 
-    shellAliases = {
-      ll = "ls -lah";
-      rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config#$(hostname) $([ -f /etc/specialisation ] && echo --specialisation $(cat /etc/specialisation))";
-    };
+    shellAliases.ll = "ls -lah";
 
     interactiveShellInit = ''
       source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
       source ${pkgs.zsh-history-substring-search}/share/zsh-history-substring-search/zsh-history-substring-search.zsh
+
+      rebuild() {
+        local sys=/nix/var/nix/profiles/system
+        local name="$(cat /etc/specialisation 2>/dev/null)"
+        sudo nixos-rebuild boot --flake "$HOME/nixos-config#$(hostname)" || return
+        [[ -n $name && -d $sys/specialisation/$name ]] && sys+=/specialisation/$name
+        sudo $sys/bin/switch-to-configuration test
+      }
     '';
   };
 

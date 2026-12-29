@@ -1,50 +1,70 @@
-# Isola o visual (GTK/Qt/KDE/dconf/cursor) por specialisation.
+# Unholy Claude workaround for multiple DE/WM configs
+
+# Isolates the look (GTK/Qt/KDE/dconf/cursor) per specialisation.
 #
-# Cada DE/WM escreve sozinho, em runtime, arquivos de tema no $HOME (que é o
-# mesmo para todas as specialisations): o DMS reescreve kdeglobals/qt6ct, o KDE
-# reescreve gtk-3.0/settings.ini, GNOME/Cinnamon gravam o tema no dconf, etc.
-# Resultado: um sobrescreve o outro.
+# Each DE/WM writes theme files to $HOME on its own at runtime, and $HOME is the
+# same for every specialisation: DMS rewrites kdeglobals/qt6ct, KDE rewrites
+# gtk-3.0/settings.ini, GNOME/Cinnamon store the theme in dconf, etc.
+# The result is that they overwrite each other.
 #
-# Aqui cada specialisation tem um "perfil" em ~/.local/state/desktop-profiles/<nome>/.
-# No boot (ativação do home-manager), se o desktop mudou desde a última vez:
-#   1. os arquivos de visual atuais são guardados no perfil do desktop anterior;
-#   2. os do perfil do desktop atual são restaurados. Na primeira vez que um
-#      desktop é usado, o perfil dele nasce como cópia do anterior.
-# Só os caminhos listados em `paths` trocam; todo o resto do $HOME é compartilhado.
-# Symlinks para o /nix/store (gerenciados pelo home-manager) não são guardados:
-# o próprio home-manager recria os da specialisation ativa.
+# Here each specialisation has a "profile" in ~/.local/state/desktop-profiles/<name>/.
+# At boot (home-manager activation), if the desktop changed since last time:
+#   1. the current look files are saved to the previous desktop's profile;
+#   2. the current desktop's files are restored. The first time a desktop is
+#      used it has no profile: it starts clean, with its own defaults.
+# Only the paths listed in `paths` are swapped; the rest of $HOME is shared.
+# Symlinks into /nix/store (managed by home-manager) are not saved:
+# home-manager itself recreates the ones for the active specialisation.
 #
-# Se você trocar de specialisation com `nixos-rebuild switch --specialisation`
-# estando logado, a troca de perfil fica para o próximo boot (mexer nesses
-# arquivos com a sessão aberta corromperia o dconf/kdeglobals em uso).
+# If you change specialisation with `nixos-rebuild switch --specialisation`
+# while logged in, the profile swap waits until the next boot (touching these
+# files with the session open would corrupt the dconf/kdeglobals in use).
 { config, lib, pkgs, ... }:
 let
   cfg = config.desktop;
 
-  # relativos ao $HOME
-  paths = [
+  # theme files inside gtk-3.0 and gtk-4.0. Not the whole directory, because
+  # gtk-3.0/bookmarks (file manager bookmarks) is shared.
+  gtkFiles = [
+    "settings.ini"
+    "gtk.css"
+    "gtk-dark.css"
+    # kde-gtk-config
+    "colors.css"
+    "window_decorations.css"
+    "adwaita_colors.css"
+    "assets"
+    # DMS
+    "dank-colors.css"
+    "gtk.css.dms-backup"
+    "gtk-theme.dms-backup"
+    "icon-theme.dms-backup"
+    # Noctalia
+    "noctalia.css"
+    "noctalia-extensions"
+  ];
+
+  # relative to $HOME
+  paths = lib.concatMap (dir: map (file: ".config/${dir}/${file}") gtkFiles) [ "gtk-3.0" "gtk-4.0" ] ++ [
     # GTK
-    ".config/gtk-3.0/settings.ini"
-    ".config/gtk-3.0/gtk.css"
-    ".config/gtk-3.0/colors.css"
-    ".config/gtk-3.0/dank-colors.css"
-    ".config/gtk-4.0/settings.ini"
-    ".config/gtk-4.0/gtk.css"
-    ".config/gtk-4.0/colors.css"
-    ".config/gtk-4.0/dank-colors.css"
     ".config/gtkrc"
     ".config/gtkrc-2.0"
     ".gtkrc-2.0"
     ".config/xsettingsd"
-    # dconf/gsettings (tema GTK no Wayland, GNOME, Cinnamon...)
+    # adw-gtk3 copies recolored by DMS
+    ".local/share/themes/adw-gtk3"
+    ".local/share/themes/adw-gtk3-dark"
+    # dconf/gsettings (GTK theme on Wayland, GNOME, Cinnamon...)
     ".config/dconf/user"
     # Qt / KDE
     ".config/kdeglobals"
+    ".config/dolphinrc" # has its own color scheme, which overrides kdeglobals
     ".config/qt5ct"
     ".config/qt6ct"
     ".config/Kvantum"
     # cursor
     ".icons/default"
+    ".Xresources"
   ];
 
   swap = pkgs.writeShellScript "desktop-profile-swap" ''
@@ -57,67 +77,70 @@ let
     active="$(cat "$state/active" 2>/dev/null || true)"
 
     if [ -z "$active" ]; then
-      # primeira vez: os arquivos atuais passam a ser do desktop atual
+      # first run: the current files now belong to the current desktop
       echo "$name" > "$state/active"
-      echo "desktop-profiles: perfil inicial = $name"
+      echo "desktop-profiles: initial profile = $name"
       exit 0
     fi
-    [ "$active" = "$name" ] && exit 0
+
+    # bring back whatever is saved in the current desktop's profile
+    restore() {
+      for p in "''${paths[@]}"; do
+        src="$state/$name/$p"; dst="$HOME/$p"
+        [ -e "$src" ] || [ -L "$src" ] || continue
+        if [ -e "$dst" ] || [ -L "$dst" ]; then
+          continue # already exists: leave it alone
+        fi
+        mkdir -p "$(dirname "$dst")"
+        mv "$src" "$dst"
+      done
+    }
+
+    if [ "$active" = "$name" ]; then
+      restore # usually a no-op; finishes an interrupted swap
+      exit 0
+    fi
 
     if [ -n "$(${pkgs.systemd}/bin/loginctl show-user "$USER" -p Sessions --value 2>/dev/null || true)" ]; then
-      echo "desktop-profiles: sessão aberta; troca $active -> $name fica para o próximo boot" >&2
+      echo "desktop-profiles: session open; $active -> $name swap deferred to next boot" >&2
       exit 0
     fi
 
     echo "desktop-profiles: $active -> $name"
-    first_use=0
-    [ -d "$state/$name" ] || first_use=1
 
-    # 1. guarda o visual do desktop anterior
+    # 1. save the previous desktop's look
     for p in "''${paths[@]}"; do
       src="$HOME/$p"; dst="$state/$active/$p"
       [ -e "$src" ] || [ -L "$src" ] || continue
       if [ -L "$src" ] && [[ "$(readlink "$src")" == /nix/store/* ]]; then
-        continue # gerenciado pelo home-manager
+        rm "$src" # from home-manager, which recreates the current specialisation's links
+        continue
       fi
       rm -rf "$dst"
       mkdir -p "$(dirname "$dst")"
       mv "$src" "$dst"
-      [ -d "$dst" ] && find "$dst" -lname '/nix/store/*' -delete
+      if [ -d "$dst" ]; then find "$dst" -lname '/nix/store/*' -delete; fi
     done
 
-    # primeira vez neste desktop: começa como cópia do anterior (o dconf também
-    # guarda configurações de apps, não só tema) e diverge a partir daí
-    if [ "$first_use" = 1 ]; then
-      mkdir -p "$state/$active"
-      cp -a "$state/$active" "$state/$name"
-    fi
-
-    # 2. restaura o visual do desktop atual
-    for p in "''${paths[@]}"; do
-      src="$state/$name/$p"; dst="$HOME/$p"
-      [ -e "$src" ] || [ -L "$src" ] || continue
-      if [ -e "$dst" ] || [ -L "$dst" ]; then
-        continue # já existe (ex.: gerenciado pelo home-manager): não pisa
-      fi
-      mkdir -p "$(dirname "$dst")"
-      mv "$src" "$dst"
-    done
-
+    # mark before restoring: if this is interrupted, the next boot won't save
+    # this desktop's files into the previous one's profile
     echo "$name" > "$state/active"
+
+    # 2. restore the current desktop's look
+    restore
   '';
 in
 {
   options.desktop.profile = lib.mkOption {
     type = lib.types.str;
-    description = "Nome do desktop/specialisation ativo (perfil de visual).";
+    description = "Name of the active desktop/specialisation (look profile).";
   };
 
   config = {
     environment.etc."specialisation".text = cfg.profile;
 
     home-manager.users.gab = { lib, ... }: {
-      # antes do home-manager checar/criar os links dele
+      # before home-manager checks/creates its own links
       home.activation.desktopProfileSwap = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
         if [ -z "''${DRY_RUN:-}" ]; then
           ${swap} ${lib.escapeShellArg cfg.profile}

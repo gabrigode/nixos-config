@@ -6,7 +6,8 @@
     ../../modules/common.nix
     ../../modules/apps.nix
     ../../modules/gaming.nix
-    ../../modules/shell/zsh.nix
+    ../../modules/gaming/steam.nix
+    ../../modules/shell
   ];
 
   boot.loader.systemd-boot.enable = true;

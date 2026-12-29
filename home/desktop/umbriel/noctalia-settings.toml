@@ -1,0 +1,6 @@
+[theme]
+mode = "dark"
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["gtk3", "gtk4", "kcolorscheme", "ghostty", "umbriel"]

@@ -5,7 +5,6 @@
     ./gpu.nix
     ./disks.nix
     ../../modules/apps.nix
-    ../../modules/gaming.nix
     ../../modules/shell
     ../../services
     ../../modules/gaming
