@@ -3,11 +3,10 @@
   imports = [
     ./hardware-configuration.nix
     ./power.nix
-    ../../modules/common.nix
     ../../modules/pkgs.nix
-    ../../modules/gaming.nix
-    ../../modules/gaming/steam.nix
     ../../modules/shell
+    ../../modules/gaming
+    ../../modules/settings
   ];
 
   boot.loader.systemd-boot.enable = true;
