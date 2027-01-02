@@ -9,6 +9,7 @@
     ../../services
     ../../modules/gaming
     ../../modules/settings
+    ../../modules/bootloader.nix
   ];
 
   networking.hostName = "nephtis";
