@@ -7,6 +7,7 @@
     ../../modules/shell
     ../../modules/gaming
     ../../modules/settings
+    ../../modules/bootloader.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
