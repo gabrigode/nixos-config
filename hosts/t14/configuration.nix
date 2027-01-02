@@ -4,7 +4,7 @@
     ./hardware-configuration.nix
     ./power.nix
     ../../modules/common.nix
-    ../../modules/apps.nix
+    ../../modules/pkgs.nix
     ../../modules/gaming.nix
     ../../modules/gaming/steam.nix
     ../../modules/shell

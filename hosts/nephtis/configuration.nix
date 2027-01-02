@@ -4,7 +4,7 @@
     ./hardware-configuration.nix
     ./gpu.nix
     ./disks.nix
-    ../../modules/apps.nix
+    ../../modules/pkgs.nix
     ../../modules/shell
     ../../services
     ../../modules/gaming

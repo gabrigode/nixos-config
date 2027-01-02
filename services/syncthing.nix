@@ -30,6 +30,15 @@
           "/storage/psvita/Vita3K/ux0/user/00/savedata"
         ];
       };
+
+      folders.recomps = {
+        path = "/mnt/games/Recomps";
+        devices = [ "steamdeck" ];
+        versioning = {
+          type = "simple";
+          params = { keep = "10"; cleanoutDays = "30"; };
+        };
+      };
     };
   };
 }

@@ -5,11 +5,6 @@
   programs.obs-studio.enable = true;
   programs.firefox.enable = true;
 
-  programs.appimage = {
-    enable = true;
-    binfmt = true;
-  };
-
   environment.systemPackages = with pkgs; [
     google-chrome
     claude-code
@@ -23,5 +18,7 @@
     file-roller
     qbittorrent
     discord-canary
+    zed-editor
+    python3
   ];
 }

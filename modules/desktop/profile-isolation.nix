@@ -62,6 +62,11 @@ let
     ".config/qt5ct"
     ".config/qt6ct"
     ".config/Kvantum"
+    # XFCE (GTK/icon/cursor theme via xfsettingsd)
+    ".config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml"
+    # default/preferred apps ("Open with", browser, file manager...)
+    ".config/mimeapps.list"
+    ".local/share/applications/mimeapps.list" # legacy location, still written by some apps
     # cursor
     ".icons/default"
     ".Xresources"

@@ -12,6 +12,14 @@
       url = "github:liixini/skwd-wall/nix";
        inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    recomplauncher = {
+      url = "github:elripalda/RecompLauncher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Arc-Horizon GTK + Papirus-Horizon icons (packages/horizon-themes)
+    horizon-dotfiles = { url = "github:drahenprofi/dotfiles/5530ed17ebebba91d7b3b4e2bbfec54839ebd03f"; flake = false; };
   };
 
   outputs = inputs@{ nixpkgs, ... }:
@@ -47,7 +55,7 @@
         nephtis = mkHost {
           host = ./hosts/nephtis/configuration.nix;
           desktop = "umbriel";
-          extraDesktops = [ "gnome" "cinnamon" "kde" ];
+          extraDesktops = [ "gnome" "cinnamon" "kde" "xfce" ];
         };
         t14 = mkHost {
           host = ./hosts/t14/configuration.nix;

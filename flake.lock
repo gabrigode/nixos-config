@@ -52,6 +52,23 @@
         "type": "github"
       }
     },
+    "horizon-dotfiles": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794423192,
+        "narHash": "sha256-O6KLstOkmlKiPhX8WFjzGL5RoWNB+LV71sTsiLZZSEw=",
+        "owner": "drahenprofi",
+        "repo": "dotfiles",
+        "rev": "5530ed17ebebba91d7b3b4e2bbfec54839ebd03f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drahenprofi",
+        "repo": "dotfiles",
+        "rev": "5530ed17ebebba91d7b3b4e2bbfec54839ebd03f",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797460341,
@@ -99,10 +116,32 @@
         "type": "github"
       }
     },
+    "recomplauncher": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798836530,
+        "narHash": "sha256-Jd+BzoNOUWp3bFUnbMFEGpTqYNHRH25+XQfWQrsf7MQ=",
+        "owner": "elripalda",
+        "repo": "RecompLauncher",
+        "rev": "0ea6b7030bda8a2cd264bc36a192b098183b4c57",
+        "type": "github"
+      },
+      "original": {
+        "owner": "elripalda",
+        "repo": "RecompLauncher",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
+        "horizon-dotfiles": "horizon-dotfiles",
         "nixpkgs": "nixpkgs",
+        "recomplauncher": "recomplauncher",
         "skwd-wall": "skwd-wall",
         "xlibre-overlay": "xlibre-overlay"
       }
