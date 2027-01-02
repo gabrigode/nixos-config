@@ -11,7 +11,7 @@
       device = "nodev";
       useOSProber = true;
       efiSupport = true;
-      theme = ../../themes/grub/Miku-Dating-Sim;
+      theme = ../themes/grub/Miku-Dating-Sim;
       splashImage = null;
       extraInstallCommands = ''
         ${pkgs.gnused}/bin/sed -i -E '/--class/! s/^(menuentry "NixOS - .*") +\{$/\1 --class nixos {/' /boot/grub/grub.cfg
